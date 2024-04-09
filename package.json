@@ -1,6 +1,6 @@
 {
-	"name": "vscode-tree-sitter",
-	"displayName": "Tree Sitter [Deprecated]",
+	"name": "vscode-tree-sitter-terra",
+	"displayName": "VS-code extension providing highlighting for terra.",
 	"description": "Accurate syntax coloring with tree-sitter",
 	"icon": "tree-sitter-small.png",
 	"version": "0.1.26",
@@ -15,7 +15,7 @@
 		"ui"
 	],
 	"engines": {
-		"vscode": "^1.34.0"
+		"vscode": "^1.88.0"
 	},
 	"categories": [
 		"Programming Languages",
@@ -23,45 +23,15 @@
 		"Other"
 	],
 	"activationEvents": [
-		"onLanguage:go",
-		"onLanguage:cpp",
-		"onLanguage:rust",
-		"onLanguage:ruby",
-		"onLanguage:typescript",
-		"onLanguage:javascript"
+		"onLanguage:cpp"
 	],
 	"main": "./out/extension.js",
 	"contributes": {
 		"grammars": [
 			{
-				"language": "go",
-				"scopeName": "source.go",
-				"path": "./textmate/go.tmLanguage.json"
-			},
-			{
 				"language": "cpp",
 				"scopeName": "source.cpp",
 				"path": "./textmate/cpp.tmLanguage.json"
-			},
-			{
-				"language": "ruby",
-				"scopeName": "source.ruby",
-				"path": "./textmate/ruby.tmLanguage.json"
-			},
-			{
-				"language": "rust",
-				"scopeName": "source.rust",
-				"path": "./textmate/rust.tmLanguage.json"
-			},
-			{
-				"language": "typescript",
-				"scopeName": "source.ts",
-				"path": "./textmate/typescript.tmLanguage.json"
-			},
-			{
-				"language": "javascript",
-				"scopeName": "source.ts",
-				"path": "./textmate/typescript.tmLanguage.json"
 			}
 		]
 	},
@@ -70,30 +40,29 @@
 		"compile": "tsc -p ./",
 		"watch": "tsc -watch -p ./",
 		"postinstall": "node ./node_modules/vscode/bin/install",
-		"test": "npm run compile && node ./out/test",
+		"pretest": "npm run compile && npm run lint",
+		"test": "node ./out/test",
 		"benchmark": "npm run compile && node ./out/benchmark",
 		"debug": "npm run compile && node --nolazy --inspect-brk=9229 ./out/test",
 		"build": "vsce package -o build.vsix",
-		"publish": "vsce publish patch"
+		"publish": "vsce publish patch",
+		"vscode:package": "node ./node_modules/.bin/vsce package",
+		"lint": "eslint src --ext ts"
 	},
 	"devDependencies": {
-		"@types/mocha": "^2.2.42",
-		"@types/node": "^8.10.25",
-		"tree-sitter-cli": "^0.16.5",
-		"tree-sitter-cpp": "^0.16.0",
-		"tree-sitter-go": "^0.16.0",
-		"tree-sitter-javascript": "^0.16.0",
-		"tree-sitter-ruby": "^0.16.1",
-		"tree-sitter-rust": "^0.16.0",
-		"tree-sitter-typescript": "^0.16.1",
-		"tslint": "^6.0.0",
-		"typescript": "^3.8.2",
-		"vsce": "^1.73.0",
-		"vscode": "^1.1.36"
+		"@types/mocha": "^10.0.6",
+		"@types/node": "^20.12.6",
+		"@types/vscode": "^1.88.0",
+		"@vscode/test-electron": "^2.3.9",
+		"@vscode/vsce": "^2.24.0",
+		"eslint": "^9.0.0",
+		"tree-sitter-cli": "^0.22.2",
+		"tree-sitter-cpp": "^0.21.0",
+		"typescript": "^5.4.4"
 	},
 	"dependencies": {
-		"jsonc-parser": "^2.1.0",
-		"tar": ">=4.4.2",
-		"web-tree-sitter": "^0.16.2"
+		"jsonc-parser": "^3.2.1",
+		"tar": "^6.2.1",
+		"web-tree-sitter": "^0.22.2"
 	}
 }
