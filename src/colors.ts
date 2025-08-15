@@ -320,7 +320,7 @@ export function colorTypescript(root: Parser.Tree, visibleRanges: {start: number
 				variables.push({start: cursor.startPosition, end: cursor.endPosition})
 				break
 			case 'method_definition': 
-				const firstChild = cursor.currentNode().firstChild!
+				const firstChild = cursor.currentNode.firstChild!
 				switch (firstChild.text) {
 					case 'get':
 					case 'set':
@@ -328,7 +328,7 @@ export function colorTypescript(root: Parser.Tree, visibleRanges: {start: number
 				}
 				break
 			case 'function_declaration':
-				const functionName = cursor.currentNode().firstNamedChild!
+				const functionName = cursor.currentNode.firstNamedChild!
 				functions.push({start: functionName.startPosition, end: functionName.endPosition})
 
 		}
@@ -432,7 +432,7 @@ export function colorRuby(root: Parser.Tree, visibleRanges: {start: number, end:
 				break
 			case 'method_call': {
 				cursor.gotoFirstChild()
-				const text = cursor.currentNode().text
+				const text = cursor.currentNode.text
 				if (!moduleKeywords.has(text)) {
 					functions.push({start: cursor.startPosition, end: cursor.endPosition})
 				}
@@ -447,7 +447,7 @@ export function colorRuby(root: Parser.Tree, visibleRanges: {start: number, end:
 				cursor.gotoParent()
 				break
 			case 'identifier': {
-				const text = cursor.currentNode().text
+				const text = cursor.currentNode.text
 				if (classKeywords.has(text) && isChildOf('class')) {
 					keywords.push({start: cursor.startPosition, end: cursor.endPosition})
 				} else if (moduleKeywords.has(text) && isChildOf('module')) {
